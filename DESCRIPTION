@@ -1,11 +1,16 @@
 Package: sentinelcheck
 Title: Detection of Hidden Missing Values in Numerical Data
 Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
+Authors@R: c(person("Mohammad Sadegh", "Nikkar", email = "ms.nikkar@mail.utoronto.ca", role = c("aut", "cre")), person("Alex", role = "ctb"))
 Description: Detects potential hidden missing values in numerical data using statistical methods, frequency analysis, and evidence-based scoring.
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+License: file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Imports: 
+    ggplot2,
+    rlang,
+    stats
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

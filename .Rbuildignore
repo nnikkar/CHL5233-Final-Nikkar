@@ -1,2 +1,4 @@
 ^sentinelcheck\.Rproj$
 ^\.Rproj\.user$
+^data-raw$
+^Reports$
