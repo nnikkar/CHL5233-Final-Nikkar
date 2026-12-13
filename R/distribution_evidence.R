@@ -16,6 +16,6 @@ distribution_evidence <- function(x) {
     nearest <- pmin(c(Inf, gaps), c(gaps, Inf))
     result$large_gap <- nearest > 5 * median(gaps)
   }
-  result$repeated_extreme <- result$iqr_outlier & result$frequency >= 2
+  result$repeated_extreme <- result$large_gap & result$frequency >= 2  # changed from result$iqr_outlier
   result
 }

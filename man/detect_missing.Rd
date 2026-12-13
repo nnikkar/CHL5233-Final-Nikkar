@@ -9,7 +9,8 @@ detect_missing(
   lower = -Inf,
   upper = Inf,
   min_score = 4,
-  known_codes = numeric(0)
+  known_codes = c(-1, -9, -99, -999, 999, 9999),
+  scoring_weights = WEIGHTS_DEFAULT
 )
 }
 \arguments{
@@ -22,6 +23,10 @@ detect_missing(
 \item{min_score}{Minimum reporting score. Defaults to 4.}
 
 \item{known_codes}{Optional numeric vector of known missing codes.}
+
+\item{scoring_weights}{Optional list of numeric weights matched to prespecified scoring metrics, which are used in
+judging the likelihood of a value being used to encode missing values. Default weights are stored as:
+\code{list(known_code = 4, suspicious_pattern = 2, outside_range = 4, mad_extreme = 2, large_gap = 2, repeated_extreme = 2, common_central = -2)}.}
 }
 \value{
 A data frame of suspicious values, frequencies, evidence,
