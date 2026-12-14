@@ -1,0 +1,33 @@
+"seed","scenario","review","TP","FP","FN","TN","sensitivity_pct","specificity_pct","precision_pct","F1_pct","false_positive_pct"
+523305,"Normal, clean","Full review",0,2,0,29998,NA,99.99,0,0,0.01
+523305,"Normal, clean","Priority review",0,0,0,30000,NA,100,NA,NA,0
+523305,"Right-skewed, clean","Full review",0,353,0,29647,NA,98.82,0,0,1.18
+523305,"Right-skewed, clean","Priority review",0,0,0,30000,NA,100,NA,NA,0
+523305,"Right-skewed, valid repeated extremes","Full review",0,1010,0,29790,NA,96.72,0,0,3.28
+523305,"Right-skewed, valid repeated extremes","Priority review",0,0,0,30800,NA,100,NA,NA,0
+523305,"Normal, common codes","Full review",600,10,0,29390,100,99.97,98.36,99.17,0.03
+523305,"Normal, common codes","Priority review",400,0,200,29400,66.67,100,100,80,0
+523305,"Right-skewed, common codes","Full review",600,349,0,29051,100,98.81,63.22,77.47,1.19
+523305,"Right-skewed, common codes","Priority review",400,1,200,29399,66.67,100,99.75,79.92,0
+523305,"Normal, rare unfamiliar code","Full review",100,6,0,29894,100,99.98,94.34,97.09,0.02
+523305,"Normal, rare unfamiliar code","Priority review",0,0,100,29900,0,100,NA,0,0
+523305,"Right-skewed, rare unfamiliar code","Full review",99,358,1,29542,99,98.8,21.66,35.55,1.2
+523305,"Right-skewed, rare unfamiliar code","Priority review",0,4,100,29896,0,99.99,0,0,0.01
+523305,"Normal, overlapping code","Full review",0,2,100,29898,0,99.99,0,0,0.01
+523305,"Normal, overlapping code","Priority review",0,0,100,29900,0,100,NA,0,0
+523606,"Normal, clean","Full review",0,10,0,29990,NA,99.97,0,0,0.03
+523606,"Normal, clean","Priority review",0,0,0,30000,NA,100,NA,NA,0
+523606,"Right-skewed, clean","Full review",0,333,0,29667,NA,98.89,0,0,1.11
+523606,"Right-skewed, clean","Priority review",0,1,0,29999,NA,100,0,0,0
+523606,"Right-skewed, valid repeated extremes","Full review",0,989,0,29811,NA,96.79,0,0,3.21
+523606,"Right-skewed, valid repeated extremes","Priority review",0,3,0,30797,NA,99.99,0,0,0.01
+523606,"Normal, common codes","Full review",600,7,0,29393,100,99.98,98.85,99.42,0.02
+523606,"Normal, common codes","Priority review",400,0,200,29400,66.67,100,100,80,0
+523606,"Right-skewed, common codes","Full review",600,312,0,29088,100,98.94,65.79,79.37,1.06
+523606,"Right-skewed, common codes","Priority review",400,3,200,29397,66.67,99.99,99.26,79.76,0.01
+523606,"Normal, rare unfamiliar code","Full review",100,8,0,29892,100,99.97,92.59,96.15,0.03
+523606,"Normal, rare unfamiliar code","Priority review",0,0,100,29900,0,100,NA,0,0
+523606,"Right-skewed, rare unfamiliar code","Full review",98,354,2,29546,98,98.82,21.68,35.51,1.18
+523606,"Right-skewed, rare unfamiliar code","Priority review",0,1,100,29899,0,100,0,0,0
+523606,"Normal, overlapping code","Full review",0,2,100,29898,0,99.99,0,0,0.01
+523606,"Normal, overlapping code","Priority review",0,0,100,29900,0,100,NA,0,0

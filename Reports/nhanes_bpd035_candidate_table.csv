@@ -1,0 +1,5 @@
+"Mode","value","frequency","score","classification","evidence_source","CDC_meaning"
+"Automatic",999,104,8,"High","Code, range, or pattern evidence","Don't know"
+"Automatic",777,1,6,"Moderate","Code, range, or pattern evidence","Refused"
+"Metadata-assisted",999,104,12,"High","Code, range, or pattern evidence","Don't know"
+"Metadata-assisted",777,1,10,"High","Code, range, or pattern evidence","Refused"

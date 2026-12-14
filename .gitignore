@@ -1,1 +1,8 @@
 .Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+/sentinelcheck.Rcheck/
+/sentinelcheck_*.tar.gz
+/sentinelcheck_*.zip

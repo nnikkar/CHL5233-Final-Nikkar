@@ -95,10 +95,50 @@ test_that("Visualization returns a valid ggplot object", {
   expect_s3_class(plot_missing(result), "ggplot")
 })
 
-test_that("Empty detection results cannot be plotted", {
+test_that("Empty detection results produce an informative plot", {
+  chart <- plot_missing(detect_missing(1:20))
+  expect_s3_class(chart, "ggplot")
+  expect_match(chart$labels$subtitle, "No candidates met")
+})
 
-  result <- detect_missing(1:20)
+test_that("Evidence sources use distinct colors and include score annotations", {
+  candidates <- detect_missing(c(101:130, 317, 999, 999))
+  chart <- plot_missing(candidates)
+  built <- ggplot2::ggplot_build(chart)
 
-  expect_error(plot_missing(result))
+  expect_setequal(chart$data$evidence_source, c(
+    "Code, range, or pattern evidence", "Statistical evidence only"
+  ))
+  expect_length(unique(built$data[[1L]]$fill), 2L)
+  expect_identical(chart$data$annotation, paste0(
+    candidates$score, " | ", candidates$classification,
+    " | n=", candidates$frequency
+  ))
+
+  candidates$evidence_source <- NULL
+  expect_identical(
+    plot_missing(candidates)$data$evidence_source,
+    chart$data$evidence_source
+  )
+})
+
+test_that("Extreme candidate values do not control the score axis", {
+  candidates <- detect_missing(c(101:130, 317, 1e12))
+  chart <- plot_missing(candidates)
+  built <- ggplot2::ggplot_build(chart)
+
+  expect_true(1e12 %in% candidates$value)
+  expect_identical(
+    rlang::quo_get_expr(chart$mapping$x),
+    quote(.data$score)
+  )
+  bars <- built$data[[1L]]
+  expect_equal(nrow(bars), nrow(candidates))
+  bar_index <- match(as.integer(chart$data$candidate), as.numeric(bars$y))
+  expect_false(anyNA(bar_index))
+  expect_equal(
+    bars$xmax[bar_index] - bars$xmin[bar_index],
+    chart$data$score
+  )
 })
 

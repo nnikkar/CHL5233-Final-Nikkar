@@ -28,13 +28,13 @@ score_candidates <- function(
     result$mad_distance <= 1 &
     result$frequency >= max(2, ceiling(0.05 * length(x)))
 
-  result$score <- scoring_weights[[1]] * result$known_code +
-                  scoring_weights[[2]] * result$suspicious_pattern +
-                  scoring_weights[[3]] * result$outside_range +
-                  scoring_weights[[4]] * result$mad_extreme +
-                  scoring_weights[[5]] * result$large_gap +
-                  scoring_weights[[6]] * result$repeated_extreme +
-                  scoring_weights[[7]] * result$common_central
+  result$score <- scoring_weights[["known_code"]] * result$known_code +
+                  scoring_weights[["suspicious_pattern"]] * result$suspicious_pattern +
+                  scoring_weights[["outside_range"]] * result$outside_range +
+                  scoring_weights[["mad_extreme"]] * result$mad_extreme +
+                  scoring_weights[["large_gap"]] * result$large_gap +
+                  scoring_weights[["repeated_extreme"]] * result$repeated_extreme +
+                  scoring_weights[["common_central"]] * result$common_central
   
   result$classification <- ifelse(result$score >= 7, "High",
     ifelse(result$score >= 4, "Moderate",

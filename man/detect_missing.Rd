@@ -9,37 +9,44 @@ detect_missing(
   lower = -Inf,
   upper = Inf,
   min_score = 4,
-  known_codes = c(-1, -9, -99, -999, 999, 9999),
+  known_codes = numeric(0),
   scoring_weights = WEIGHTS_DEFAULT
 )
 }
 \arguments{
-\item{x}{A numeric vector.}
+\item{x}{A numeric vector with at least one finite value.}
 
-\item{lower}{Minimum valid value. Defaults to negative infinity.}
+\item{lower, upper}{Inclusive valid bounds. Defaults are \code{-Inf} and \code{Inf}.}
 
-\item{upper}{Maximum valid value. Defaults to positive infinity.}
+\item{min_score}{Minimum score to report. Defaults to 4.}
 
-\item{min_score}{Minimum reporting score. Defaults to 4.}
+\item{known_codes}{Finite numeric codes from the user. Defaults to \code{numeric(0)}.}
 
-\item{known_codes}{Optional numeric vector of known missing codes.}
-
-\item{scoring_weights}{Optional list of numeric weights matched to prespecified scoring metrics, which are used in
-judging the likelihood of a value being used to encode missing values. Default weights are stored as:
-\code{list(known_code = 4, suspicious_pattern = 2, outside_range = 4, mad_extreme = 2, large_gap = 2, repeated_extreme = 2, common_central = -2)}.}
+\item{scoring_weights}{Named list of finite numeric weights, in any order.
+Defaults are \code{known_code = 4}, \code{suspicious_pattern = 2},
+\code{outside_range = 4}, \code{mad_extreme = 2}, \code{large_gap = 2},
+\code{repeated_extreme = 2}, and \code{common_central = -2}.}
 }
 \value{
-A data frame of suspicious values, frequencies, evidence,
-scores, classifications and explanatory reasons.
+A data frame with one row per reported value, including frequency,
+evidence flags, score, concern level, reasons, and \code{evidence_source}.
 }
 \description{
 Identifies suspicious numerical values using statistical evidence,
 frequency analysis, numeric patterns and optional domain knowledge.
 }
 \details{
-Scores are heuristic evidence, not probabilities.
-Missing and infinite observations are excluded.
-Flagged values require human review and are not automatically removed.
+Scores of 7 or more are High, 4 to below 7 are Moderate,
+1 to below 4 are Low, and below 1 is No evidence.
+The reporting threshold is applied separately.
+
+The evidence source is Code, range, or pattern evidence when any
+of those flags is present, and Statistical evidence only otherwise.
+The label does not change scores. Check candidates against the codebook
+or source records before recoding them.
+
+Missing and infinite values are excluded. The IQR flag is returned
+for reference and does not contribute points.
 }
 \examples{
 x <- c(18:80, 999, 999, 777, -1)

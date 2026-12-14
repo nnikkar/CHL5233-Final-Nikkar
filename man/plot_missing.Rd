@@ -7,16 +7,22 @@
 plot_missing(result)
 }
 \arguments{
-\item{result}{A data frame returned by detect_missing.}
+\item{result}{A data frame returned by \code{\link[=detect_missing]{detect_missing()}}.}
 }
 \value{
-A ggplot object.
+A ggplot object. An empty result displays a message.
 }
 \description{
-Creates a bar chart of suspicious values and their evidence scores.
+Plots candidate values against their heuristic evidence scores. Bar colors
+identify evidence sources. Annotations show scores, concern levels, and
+frequencies when available.
+}
+\details{
+Candidate values appear on a categorical axis. The dashed line
+marks 7, the cutoff for High concern. Flags guide review and require
+verification against the codebook or source data.
 }
 \examples{
-x <- c(18:80, 999, 999, 777, -1)
-result <- detect_missing(x, lower = 18, upper = 80)
-plot_missing(result)
+x <- c(101:130, 317, 999, 999)
+plot_missing(detect_missing(x))
 }
